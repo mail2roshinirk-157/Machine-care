@@ -1,0 +1,9 @@
+# Offline training, evaluation, SHAP verification, and testing dependencies
+numpy>=1.26,<3
+pandas>=2.2,<3
+scikit-learn>=1.5,<2
+xgboost-cpu>=2.1,<4
+shap>=0.46,<1
+joblib>=1.4,<2
+matplotlib>=3.9,<4
+pytest>=8.3,<9

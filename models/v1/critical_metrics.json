@@ -1,0 +1,240 @@
+{
+  "dataset_label": "Simulated jet engine data (NASA C-MAPSS FD001)",
+  "model_version": "v1",
+  "winner_name": "xgboost_d5",
+  "critical_threshold_rul_lte": 20.0,
+  "note": "Evaluation only \u2014 zero hyperparameters were tuned on test_FD001.",
+  "validation_all_cycles": {
+    "threshold_rul_lte": 20.0,
+    "support_critical": 420,
+    "support_non_critical": 3650,
+    "confusion_matrix": {
+      "tp": 343,
+      "fn": 77,
+      "fp": 26,
+      "tn": 3624
+    },
+    "critical_recall": 0.8167,
+    "critical_precision": 0.9295,
+    "critical_f1": 0.8695,
+    "missed_critical_count": 77,
+    "false_alarm_count": 26
+  },
+  "validation_engine_ever_flagged_critical": {
+    "total_val_engines": 20,
+    "engines_flagged_critical_before_failure": 20,
+    "missed_val_engines": []
+  },
+  "validation_at_rul_20_snapshot": {
+    "threshold_rul_lte": 20.0,
+    "support_critical": 20,
+    "support_non_critical": 0,
+    "confusion_matrix": {
+      "tp": 4,
+      "fn": 16,
+      "fp": 0,
+      "tn": 0
+    },
+    "critical_recall": 0.2,
+    "critical_precision": 1.0,
+    "critical_f1": 0.3333,
+    "missed_critical_count": 16,
+    "missed_critical_items": [
+      {
+        "engine_id": 1,
+        "true_rul": 20.0,
+        "predicted_rul": 36.44,
+        "predicted_status": "warning",
+        "error_cycles": 16.44
+      },
+      {
+        "engine_id": 11,
+        "true_rul": 20.0,
+        "predicted_rul": 24.0,
+        "predicted_status": "warning",
+        "error_cycles": 4.0
+      },
+      {
+        "engine_id": 13,
+        "true_rul": 20.0,
+        "predicted_rul": 26.83,
+        "predicted_status": "warning",
+        "error_cycles": 6.83
+      },
+      {
+        "engine_id": 31,
+        "true_rul": 20.0,
+        "predicted_rul": 21.15,
+        "predicted_status": "warning",
+        "error_cycles": 1.15
+      },
+      {
+        "engine_id": 34,
+        "true_rul": 20.0,
+        "predicted_rul": 25.31,
+        "predicted_status": "warning",
+        "error_cycles": 5.31
+      },
+      {
+        "engine_id": 40,
+        "true_rul": 20.0,
+        "predicted_rul": 21.48,
+        "predicted_status": "warning",
+        "error_cycles": 1.48
+      },
+      {
+        "engine_id": 45,
+        "true_rul": 20.0,
+        "predicted_rul": 35.43,
+        "predicted_status": "warning",
+        "error_cycles": 15.43
+      },
+      {
+        "engine_id": 46,
+        "true_rul": 20.0,
+        "predicted_rul": 26.14,
+        "predicted_status": "warning",
+        "error_cycles": 6.14
+      },
+      {
+        "engine_id": 54,
+        "true_rul": 20.0,
+        "predicted_rul": 23.05,
+        "predicted_status": "warning",
+        "error_cycles": 3.05
+      },
+      {
+        "engine_id": 71,
+        "true_rul": 20.0,
+        "predicted_rul": 20.98,
+        "predicted_status": "warning",
+        "error_cycles": 0.98
+      },
+      {
+        "engine_id": 74,
+        "true_rul": 20.0,
+        "predicted_rul": 33.14,
+        "predicted_status": "warning",
+        "error_cycles": 13.14
+      },
+      {
+        "engine_id": 77,
+        "true_rul": 20.0,
+        "predicted_rul": 36.06,
+        "predicted_status": "warning",
+        "error_cycles": 16.06
+      },
+      {
+        "engine_id": 78,
+        "true_rul": 20.0,
+        "predicted_rul": 21.35,
+        "predicted_status": "warning",
+        "error_cycles": 1.35
+      },
+      {
+        "engine_id": 81,
+        "true_rul": 20.0,
+        "predicted_rul": 32.29,
+        "predicted_status": "warning",
+        "error_cycles": 12.29
+      },
+      {
+        "engine_id": 84,
+        "true_rul": 20.0,
+        "predicted_rul": 23.87,
+        "predicted_status": "warning",
+        "error_cycles": 3.87
+      },
+      {
+        "engine_id": 91,
+        "true_rul": 20.0,
+        "predicted_rul": 28.66,
+        "predicted_status": "warning",
+        "error_cycles": 8.66
+      }
+    ],
+    "false_alarm_count": 0,
+    "false_alarm_items": []
+  },
+  "test_last_cycle_vs_rul_fd001": {
+    "threshold_rul_lte": 20.0,
+    "support_critical": 16,
+    "support_non_critical": 84,
+    "confusion_matrix": {
+      "tp": 10,
+      "fn": 6,
+      "fp": 1,
+      "tn": 83
+    },
+    "critical_recall": 0.625,
+    "critical_precision": 0.9091,
+    "critical_f1": 0.7407,
+    "missed_critical_count": 6,
+    "missed_critical_items": [
+      {
+        "engine_id": 20,
+        "true_rul": 16.0,
+        "predicted_rul": 21.76,
+        "predicted_status": "warning",
+        "error_cycles": 5.76
+      },
+      {
+        "engine_id": 24,
+        "true_rul": 20.0,
+        "predicted_rul": 27.46,
+        "predicted_status": "warning",
+        "error_cycles": 7.46
+      },
+      {
+        "engine_id": 31,
+        "true_rul": 8.0,
+        "predicted_rul": 20.92,
+        "predicted_status": "warning",
+        "error_cycles": 12.92
+      },
+      {
+        "engine_id": 36,
+        "true_rul": 19.0,
+        "predicted_rul": 23.38,
+        "predicted_status": "warning",
+        "error_cycles": 4.38
+      },
+      {
+        "engine_id": 41,
+        "true_rul": 18.0,
+        "predicted_rul": 65.6,
+        "predicted_status": "healthy",
+        "error_cycles": 47.6
+      },
+      {
+        "engine_id": 92,
+        "true_rul": 20.0,
+        "predicted_rul": 22.7,
+        "predicted_status": "warning",
+        "error_cycles": 2.7
+      }
+    ],
+    "false_alarm_count": 1,
+    "false_alarm_items": [
+      {
+        "engine_id": 49,
+        "true_rul": 21.0,
+        "predicted_rul": 11.93,
+        "true_status": "warning"
+      }
+    ]
+  },
+  "replay_sample": {
+    "path": "data/sample/test_fd001_replay_sample.csv",
+    "engine_ids": [
+      31,
+      34,
+      37,
+      49,
+      62,
+      94
+    ],
+    "rows": 598,
+    "size_bytes": 75897
+  }
+}
