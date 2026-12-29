@@ -48,6 +48,14 @@ class PredictRequest(BaseModel):
         default=None, ge=1, le=100_000, description="Optional observed operating cycle"
     )
     features: SensorFeatures
+    recent_history: list[SensorFeatures] | None = Field(
+        default=None,
+        max_length=20,
+        description=(
+            "Optional previous readings for the same engine (oldest to newest, excluding "
+            "current `features`). Used to compute causal rolling-window features for model v2."
+        ),
+    )
 
 
 class ContributionItem(BaseModel):

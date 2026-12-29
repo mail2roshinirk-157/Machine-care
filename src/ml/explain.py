@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 from src.ml.constants import FEATURE_DESCRIPTIONS
+from src.ml.rolling import build_rolling_description
 
 
 def compute_xgb_contributions(
@@ -68,7 +69,7 @@ def format_top_contributions(
         items.append(
             {
                 "feature": feat,
-                "description": FEATURE_DESCRIPTIONS.get(feat, feat),
+                "description": build_rolling_description(feat, FEATURE_DESCRIPTIONS),
                 "value": round(float(feature_values_row[feat]), 4),
                 "contribution": round(contrib, 4),
                 "direction": "increases_rul" if contrib >= 0 else "decreases_rul",

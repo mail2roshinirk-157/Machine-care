@@ -186,7 +186,7 @@ def render_rul_trend_chart(history_df: pd.DataFrame, engine_id: int) -> None:
         )
     )
     fig.add_hline(y=50, line_dash="dash", line_color="#d97706", annotation_text="Warning (<= 50)")
-    fig.add_hline(y=20, line_dash="dash", line_color="#dc2626", annotation_text="Critical (<= 20)")
+    fig.add_hline(y=25, line_dash="dash", line_color="#dc2626", annotation_text="Critical Alert (<= 25)")
     fig.update_layout(
         title=f"Engine {engine_id} — Predicted RUL Trend",
         xaxis_title="Operating Cycle" if x_col == "cycle" else "Prediction Step",
@@ -231,10 +231,11 @@ def main() -> None:
 
         st.divider()
         st.markdown(
-            "**Health Thresholds (cycles)**\n"
+            "**Health Thresholds (Model `v2`, cycles)**\n"
             "- 🟢 Healthy: `> 50`\n"
-            "- 🟡 Warning: `21 – 50`\n"
-            "- 🔴 Critical: `<= 20`"
+            "- 🟡 Warning: `26 – 50`\n"
+            "- 🔴 Critical alert: `<= 25`\n"
+            "*(True critical def: `RUL <= 20`; 5-cycle safety buffer)*"
         )
 
     tab_fleet, tab_detail, tab_history, tab_chat = st.tabs(
@@ -258,8 +259,8 @@ def main() -> None:
             c1, c2, c3, c4 = st.columns(4)
             c1.metric("Tracked Engines", int(len(latest)))
             c2.metric("Healthy (>50)", int(counts.get("healthy", 0)))
-            c3.metric("Warning (21-50)", int(counts.get("warning", 0)))
-            c4.metric("Critical (<=20)", int(counts.get("critical", 0)))
+            c3.metric("Warning (26-50)", int(counts.get("warning", 0)))
+            c4.metric("Critical Alert (<=25)", int(counts.get("critical", 0)))
 
             fig = go.Figure(
                 go.Bar(
@@ -271,7 +272,7 @@ def main() -> None:
                 )
             )
             fig.add_hline(y=50, line_dash="dash", line_color="#d97706")
-            fig.add_hline(y=20, line_dash="dash", line_color="#dc2626")
+            fig.add_hline(y=25, line_dash="dash", line_color="#dc2626")
             fig.update_layout(
                 title="Latest Predicted RUL by Engine",
                 yaxis_title="Predicted RUL (cycles)",
@@ -342,11 +343,18 @@ def main() -> None:
                     st.session_state.replay_running = False
                     st.success("Reached the end of this simulated engine's recorded cycles.")
                 else:
-                    row = eng_df.iloc[st.session_state.replay_index]
+                    idx = int(st.session_state.replay_index)
+                    row = eng_df.iloc[idx]
+                    start_hist = max(0, idx - 4)
+                    recent_history = [
+                        {col: float(eng_df.iloc[j][col]) for col in FEATURE_COLS}
+                        for j in range(start_hist, idx)
+                    ]
                     payload = {
                         "engine_id": int(row["engine_id"]),
                         "cycle": int(row["cycle"]),
                         "features": {col: float(row[col]) for col in FEATURE_COLS},
+                        "recent_history": recent_history,
                     }
                     result, err = api_post("/predict", payload, timeout=25)
                     if err:

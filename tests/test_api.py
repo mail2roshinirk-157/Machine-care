@@ -131,6 +131,7 @@ def _make_client(
     gemini: FakeGemini | None = None,
     daily_predict_limit: int = 300,
     daily_ask_limit: int = 50,
+    model_version: str = "v2",
 ) -> tuple[TestClient, FakeDB]:
     fake_db = db or FakeDB(healthy=True)
     fake_gemini = gemini or FakeGemini()
@@ -139,12 +140,12 @@ def _make_client(
         database_url="postgresql://mock/mock",
         gemini_api_key="mock-gemini-not-real",
         model_dir=MODEL_DIR,
-        model_version="v1",
+        model_version=model_version,
         daily_predict_limit=daily_predict_limit,
         daily_ask_limit=daily_ask_limit,
         rag_similarity_threshold=0.45,
     )
-    svc = ModelService(MODEL_DIR, "v1")
+    svc = ModelService(MODEL_DIR, model_version)
     svc.load()
     app = create_app(settings=settings, model_service=svc, db=fake_db, gemini=fake_gemini)
     return TestClient(app), fake_db
@@ -156,7 +157,7 @@ def test_health_no_auth_required() -> None:
     assert resp.status_code == 200
     body = resp.json()
     assert body["status"] == "ok"
-    assert body["model_version"] == "v1"
+    assert body["model_version"] == "v2"
     assert body["model_loaded"] is True
     assert body["database_status"] == "ok"
 
@@ -182,25 +183,51 @@ def test_auth_required_on_protected_routes() -> None:
 def test_predict_history_and_real_contributions() -> None:
     client, _ = _make_client()
     headers = {"X-API-Key": TEST_API_KEY}
-    features = _sample_features()
+    df = pd.read_csv(SAMPLE_CSV)
+    eng = df[df["engine_id"] == 31].sort_values("cycle").reset_index(drop=True)
 
+    def row_to_feats(row) -> dict[str, float]:
+        d = row.to_dict()
+        d.pop("engine_id", None)
+        d.pop("cycle", None)
+        return {k: float(v) for k, v in d.items()}
+
+    # Without recent_history -> still works and warns about short rolling context
+    resp_single = client.post(
+        "/predict",
+        json={"engine_id": 31, "cycle": int(eng.iloc[4]["cycle"]), "features": row_to_feats(eng.iloc[4])},
+        headers=headers,
+    )
+    assert resp_single.status_code == 200
+    d_single = resp_single.json()
+    assert d_single["model_version"] == "v2"
+    assert d_single["warning"] is not None
+
+    # With full 4-cycle recent_history -> exact rolling features, no warning
+    recent = [row_to_feats(eng.iloc[i]) for i in range(4)]
     resp = client.post(
         "/predict",
-        json={"engine_id": 31, "cycle": 1, "features": features},
+        json={
+            "engine_id": 31,
+            "cycle": int(eng.iloc[4]["cycle"]),
+            "features": row_to_feats(eng.iloc[4]),
+            "recent_history": recent,
+        },
         headers=headers,
     )
     assert resp.status_code == 200
     data = resp.json()
     assert data["engine_id"] == 31
-    assert data["cycle"] == 1
     assert 0.0 <= data["predicted_rul"] <= 125.0
     assert data["health_status"] in {"healthy", "warning", "critical"}
-    assert data["model_version"] == "v1"
+    assert data["model_version"] == "v2"
+    assert data["warning"] is None
     assert len(data["top_contributions"]) == 5
     assert data["stored_in_db"] is True
-    assert data["prediction_id"] == 1
+    assert data["prediction_id"] == 2
 
-    # Add a second prediction for another engine
+    # Add a prediction for another engine to verify filtering + pagination
+    features = _sample_features()
     client.post(
         "/predict",
         json={"engine_id": 49, "cycle": 5, "features": features},
@@ -209,14 +236,43 @@ def test_predict_history_and_real_contributions() -> None:
 
     hist_all = client.get("/history?limit=1&offset=0", headers=headers)
     assert hist_all.status_code == 200
-    assert hist_all.json()["total"] == 2
+    assert hist_all.json()["total"] == 3
     assert len(hist_all.json()["items"]) == 1
     assert hist_all.json()["items"][0]["engine_id"] == 49
 
     hist_filtered = client.get("/history?engine_id=31", headers=headers)
     assert hist_filtered.status_code == 200
-    assert hist_filtered.json()["total"] == 1
-    assert hist_filtered.json()["items"][0]["engine_id"] == 31
+    assert hist_filtered.json()["total"] == 2
+    assert all(r["engine_id"] == 31 for r in hist_filtered.json()["items"])
+
+
+def test_v2_alert_threshold_and_rolling_parity() -> None:
+    from src.ml.constants import classify_health_status
+    from src.ml.rolling import add_rolling_features_df, build_single_row_with_history
+
+    # Separate alert buffer (<= 25) vs default (<= 20)
+    assert classify_health_status(23.0) == "warning"
+    assert classify_health_status(23.0, critical_max_rul=25.0) == "critical"
+    assert classify_health_status(25.1, critical_max_rul=25.0) == "warning"
+
+    meta = json.loads((MODEL_DIR / "v2" / "metadata.json").read_text(encoding="utf-8"))
+    base = meta["features"]["base"]
+    sensors = meta["features"]["rolling_sensor_cols"]
+    win = meta["features"]["rolling_window"]
+
+    df = pd.read_csv(SAMPLE_CSV)
+    eng = df[df["engine_id"] == 31].sort_values("cycle").reset_index(drop=True).head(10)
+    df_roll, _ = add_rolling_features_df(eng, sensors, window=win)
+    expected = df_roll.iloc[7]
+
+    recent = [
+        {c: float(eng.iloc[i][c]) for c in base}
+        for i in range(7 - (win - 1), 7)
+    ]
+    current = {c: float(eng.iloc[7][c]) for c in base}
+    got = build_single_row_with_history(current, base, sensors, win, recent_history=recent)
+    for col in meta["features"]["used"]:
+        assert abs(got[col] - float(expected[col])) < 1e-9
 
 
 def test_predict_validation_rejects_bad_input() -> None:

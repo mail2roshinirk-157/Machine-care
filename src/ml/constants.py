@@ -59,10 +59,20 @@ HEALTH_THRESHOLDS = {
 }
 
 
-def classify_health_status(predicted_rul: float) -> str:
-    """Map a predicted RUL value (cycles) to a health status label."""
-    if predicted_rul <= HEALTH_THRESHOLDS["critical_max_rul"]:
+def classify_health_status(
+    predicted_rul: float,
+    critical_max_rul: float | None = None,
+    warning_max_rul: float | None = None,
+) -> str:
+    """Map a predicted RUL value (cycles) to a health status label.
+
+    Defaults to HEALTH_THRESHOLDS (critical <= 20, warning <= 50) for backward compatibility.
+    Models with a separate alert buffer (e.g. v2: alert <= 25) pass critical_max_rul explicitly.
+    """
+    crit = HEALTH_THRESHOLDS["critical_max_rul"] if critical_max_rul is None else critical_max_rul
+    warn = HEALTH_THRESHOLDS["warning_max_rul"] if warning_max_rul is None else warning_max_rul
+    if predicted_rul <= crit:
         return "critical"
-    if predicted_rul <= HEALTH_THRESHOLDS["warning_max_rul"]:
+    if predicted_rul <= warn:
         return "warning"
     return "healthy"

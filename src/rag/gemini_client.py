@@ -2,7 +2,7 @@
 
 Models (configurable via environment variables):
 - Embedding: gemini-embedding-001 (output_dimensionality=768, free tier)
-- Chat/RAG:  gemini-2.5-flash (free tier)
+- Chat/RAG:  gemini-3.5-flash-lite (free tier; no temperature/top_p/top_k/thinking_budget)
 """
 
 from __future__ import annotations
@@ -72,19 +72,32 @@ class GeminiClient:
             ) from exc
 
     def generate_grounded_answer(self, system_prompt: str, user_prompt: str) -> str:
-        """Generate a grounded RAG answer using Gemini Flash."""
+        """Generate a grounded RAG answer using Gemini (configurable model).
+
+        Note for gemini-3.5-flash-lite:
+        - `temperature`, `top_p`, `top_k`, and `thinking_budget` are unsupported/deprecated.
+        - Behavior is steered via `system_instruction` and `thinking_level`.
+        """
         try:
             from google.genai import types
 
             client = self._get_client()
+            level_name = self.settings.gemini_thinking_level.upper()
+            thinking_level = getattr(types.ThinkingLevel, level_name, types.ThinkingLevel.MINIMAL)
+
+            config_kwargs: dict = {
+                "system_instruction": system_prompt,
+                "max_output_tokens": 350,
+            }
+            if "3.5" in self.settings.gemini_chat_model or "3." in self.settings.gemini_chat_model:
+                config_kwargs["thinking_config"] = types.ThinkingConfig(
+                    thinking_level=thinking_level
+                )
+
             resp = client.models.generate_content(
                 model=self.settings.gemini_chat_model,
                 contents=user_prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=system_prompt,
-                    temperature=0.0,
-                    max_output_tokens=350,
-                ),
+                config=types.GenerateContentConfig(**config_kwargs),
             )
             text = (resp.text or "").strip()
             return text if text else "not found"

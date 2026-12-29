@@ -1,0 +1,714 @@
+[
+  {
+    "name": "v1_single_unweighted",
+    "window": 0,
+    "weight_scheme": "none",
+    "feature_count": 17,
+    "val_rmse": 16.7852,
+    "val_mae": 12.0821,
+    "threshold_tradeoff_all_val_cycles": [
+      {
+        "alert_threshold": 20.0,
+        "recall": 0.8167,
+        "precision": 0.9295,
+        "f1": 0.8695,
+        "tp": 343,
+        "fn": 77,
+        "fp": 26,
+        "tn": 3624
+      },
+      {
+        "alert_threshold": 22.0,
+        "recall": 0.8643,
+        "precision": 0.8811,
+        "f1": 0.8726,
+        "tp": 363,
+        "fn": 57,
+        "fp": 49,
+        "tn": 3601
+      },
+      {
+        "alert_threshold": 25.0,
+        "recall": 0.9167,
+        "precision": 0.8174,
+        "f1": 0.8642,
+        "tp": 385,
+        "fn": 35,
+        "fp": 86,
+        "tn": 3564
+      },
+      {
+        "alert_threshold": 28.0,
+        "recall": 0.9476,
+        "precision": 0.7639,
+        "f1": 0.8459,
+        "tp": 398,
+        "fn": 22,
+        "fp": 123,
+        "tn": 3527
+      },
+      {
+        "alert_threshold": 30.0,
+        "recall": 0.9595,
+        "precision": 0.7184,
+        "f1": 0.8216,
+        "tp": 403,
+        "fn": 17,
+        "fp": 158,
+        "tn": 3492
+      },
+      {
+        "alert_threshold": 32.0,
+        "recall": 0.9738,
+        "precision": 0.6716,
+        "f1": 0.7949,
+        "tp": 409,
+        "fn": 11,
+        "fp": 200,
+        "tn": 3450
+      },
+      {
+        "alert_threshold": 35.0,
+        "recall": 0.9833,
+        "precision": 0.6119,
+        "f1": 0.7543,
+        "tp": 413,
+        "fn": 7,
+        "fp": 262,
+        "tn": 3388
+      }
+    ],
+    "val_recall_at_exact_rul_20": {
+      "20": 0.2,
+      "22": 0.4,
+      "25": 0.55,
+      "28": 0.7,
+      "30": 0.75,
+      "32": 0.75,
+      "35": 0.85
+    }
+  },
+  {
+    "name": "single_step3x",
+    "window": 0,
+    "weight_scheme": "step_3x",
+    "feature_count": 17,
+    "val_rmse": 17.0967,
+    "val_mae": 12.3167,
+    "threshold_tradeoff_all_val_cycles": [
+      {
+        "alert_threshold": 20.0,
+        "recall": 0.831,
+        "precision": 0.9065,
+        "f1": 0.8671,
+        "tp": 349,
+        "fn": 71,
+        "fp": 36,
+        "tn": 3614
+      },
+      {
+        "alert_threshold": 22.0,
+        "recall": 0.8857,
+        "precision": 0.8591,
+        "f1": 0.8722,
+        "tp": 372,
+        "fn": 48,
+        "fp": 61,
+        "tn": 3589
+      },
+      {
+        "alert_threshold": 25.0,
+        "recall": 0.9381,
+        "precision": 0.7817,
+        "f1": 0.8528,
+        "tp": 394,
+        "fn": 26,
+        "fp": 110,
+        "tn": 3540
+      },
+      {
+        "alert_threshold": 28.0,
+        "recall": 0.9595,
+        "precision": 0.7133,
+        "f1": 0.8183,
+        "tp": 403,
+        "fn": 17,
+        "fp": 162,
+        "tn": 3488
+      },
+      {
+        "alert_threshold": 30.0,
+        "recall": 0.9738,
+        "precision": 0.6586,
+        "f1": 0.7858,
+        "tp": 409,
+        "fn": 11,
+        "fp": 212,
+        "tn": 3438
+      },
+      {
+        "alert_threshold": 32.0,
+        "recall": 0.9857,
+        "precision": 0.6198,
+        "f1": 0.761,
+        "tp": 414,
+        "fn": 6,
+        "fp": 254,
+        "tn": 3396
+      },
+      {
+        "alert_threshold": 35.0,
+        "recall": 0.9881,
+        "precision": 0.5837,
+        "f1": 0.7339,
+        "tp": 415,
+        "fn": 5,
+        "fp": 296,
+        "tn": 3354
+      }
+    ],
+    "val_recall_at_exact_rul_20": {
+      "20": 0.3,
+      "22": 0.55,
+      "25": 0.65,
+      "28": 0.7,
+      "30": 0.75,
+      "32": 0.9,
+      "35": 0.95
+    }
+  },
+  {
+    "name": "single_expsmooth",
+    "window": 0,
+    "weight_scheme": "exp_smooth",
+    "feature_count": 17,
+    "val_rmse": 17.0424,
+    "val_mae": 12.3779,
+    "threshold_tradeoff_all_val_cycles": [
+      {
+        "alert_threshold": 20.0,
+        "recall": 0.8238,
+        "precision": 0.9153,
+        "f1": 0.8672,
+        "tp": 346,
+        "fn": 74,
+        "fp": 32,
+        "tn": 3618
+      },
+      {
+        "alert_threshold": 22.0,
+        "recall": 0.8857,
+        "precision": 0.8692,
+        "f1": 0.8774,
+        "tp": 372,
+        "fn": 48,
+        "fp": 56,
+        "tn": 3594
+      },
+      {
+        "alert_threshold": 25.0,
+        "recall": 0.9286,
+        "precision": 0.7911,
+        "f1": 0.8543,
+        "tp": 390,
+        "fn": 30,
+        "fp": 103,
+        "tn": 3547
+      },
+      {
+        "alert_threshold": 28.0,
+        "recall": 0.9595,
+        "precision": 0.7301,
+        "f1": 0.8292,
+        "tp": 403,
+        "fn": 17,
+        "fp": 149,
+        "tn": 3501
+      },
+      {
+        "alert_threshold": 30.0,
+        "recall": 0.9738,
+        "precision": 0.6874,
+        "f1": 0.8059,
+        "tp": 409,
+        "fn": 11,
+        "fp": 186,
+        "tn": 3464
+      },
+      {
+        "alert_threshold": 32.0,
+        "recall": 0.9857,
+        "precision": 0.6409,
+        "f1": 0.7767,
+        "tp": 414,
+        "fn": 6,
+        "fp": 232,
+        "tn": 3418
+      },
+      {
+        "alert_threshold": 35.0,
+        "recall": 0.9881,
+        "precision": 0.6014,
+        "f1": 0.7477,
+        "tp": 415,
+        "fn": 5,
+        "fp": 275,
+        "tn": 3375
+      }
+    ],
+    "val_recall_at_exact_rul_20": {
+      "20": 0.2,
+      "22": 0.45,
+      "25": 0.55,
+      "28": 0.7,
+      "30": 0.75,
+      "32": 0.9,
+      "35": 0.95
+    }
+  },
+  {
+    "name": "roll5_unweighted",
+    "window": 5,
+    "weight_scheme": "none",
+    "feature_count": 47,
+    "val_rmse": 16.2771,
+    "val_mae": 11.5051,
+    "threshold_tradeoff_all_val_cycles": [
+      {
+        "alert_threshold": 20.0,
+        "recall": 0.8333,
+        "precision": 0.9259,
+        "f1": 0.8772,
+        "tp": 350,
+        "fn": 70,
+        "fp": 28,
+        "tn": 3622
+      },
+      {
+        "alert_threshold": 22.0,
+        "recall": 0.8714,
+        "precision": 0.9082,
+        "f1": 0.8894,
+        "tp": 366,
+        "fn": 54,
+        "fp": 37,
+        "tn": 3613
+      },
+      {
+        "alert_threshold": 25.0,
+        "recall": 0.9214,
+        "precision": 0.8431,
+        "f1": 0.8805,
+        "tp": 387,
+        "fn": 33,
+        "fp": 72,
+        "tn": 3578
+      },
+      {
+        "alert_threshold": 28.0,
+        "recall": 0.9571,
+        "precision": 0.7716,
+        "f1": 0.8544,
+        "tp": 402,
+        "fn": 18,
+        "fp": 119,
+        "tn": 3531
+      },
+      {
+        "alert_threshold": 30.0,
+        "recall": 0.9762,
+        "precision": 0.7257,
+        "f1": 0.8325,
+        "tp": 410,
+        "fn": 10,
+        "fp": 155,
+        "tn": 3495
+      },
+      {
+        "alert_threshold": 32.0,
+        "recall": 0.981,
+        "precision": 0.6754,
+        "f1": 0.8,
+        "tp": 412,
+        "fn": 8,
+        "fp": 198,
+        "tn": 3452
+      },
+      {
+        "alert_threshold": 35.0,
+        "recall": 0.9881,
+        "precision": 0.6157,
+        "f1": 0.7587,
+        "tp": 415,
+        "fn": 5,
+        "fp": 259,
+        "tn": 3391
+      }
+    ],
+    "val_recall_at_exact_rul_20": {
+      "20": 0.3,
+      "22": 0.4,
+      "25": 0.55,
+      "28": 0.75,
+      "30": 0.8,
+      "32": 0.8,
+      "35": 0.9
+    }
+  },
+  {
+    "name": "roll5_step3x",
+    "window": 5,
+    "weight_scheme": "step_3x",
+    "feature_count": 47,
+    "val_rmse": 16.5409,
+    "val_mae": 11.741,
+    "threshold_tradeoff_all_val_cycles": [
+      {
+        "alert_threshold": 20.0,
+        "recall": 0.8405,
+        "precision": 0.9314,
+        "f1": 0.8836,
+        "tp": 353,
+        "fn": 67,
+        "fp": 26,
+        "tn": 3624
+      },
+      {
+        "alert_threshold": 22.0,
+        "recall": 0.8857,
+        "precision": 0.8964,
+        "f1": 0.891,
+        "tp": 372,
+        "fn": 48,
+        "fp": 43,
+        "tn": 3607
+      },
+      {
+        "alert_threshold": 25.0,
+        "recall": 0.9548,
+        "precision": 0.815,
+        "f1": 0.8794,
+        "tp": 401,
+        "fn": 19,
+        "fp": 91,
+        "tn": 3559
+      },
+      {
+        "alert_threshold": 28.0,
+        "recall": 0.9786,
+        "precision": 0.7274,
+        "f1": 0.8345,
+        "tp": 411,
+        "fn": 9,
+        "fp": 154,
+        "tn": 3496
+      },
+      {
+        "alert_threshold": 30.0,
+        "recall": 0.9833,
+        "precision": 0.6705,
+        "f1": 0.7973,
+        "tp": 413,
+        "fn": 7,
+        "fp": 203,
+        "tn": 3447
+      },
+      {
+        "alert_threshold": 32.0,
+        "recall": 0.9929,
+        "precision": 0.6233,
+        "f1": 0.7658,
+        "tp": 417,
+        "fn": 3,
+        "fp": 252,
+        "tn": 3398
+      },
+      {
+        "alert_threshold": 35.0,
+        "recall": 0.9952,
+        "precision": 0.5838,
+        "f1": 0.7359,
+        "tp": 418,
+        "fn": 2,
+        "fp": 298,
+        "tn": 3352
+      }
+    ],
+    "val_recall_at_exact_rul_20": {
+      "20": 0.3,
+      "22": 0.45,
+      "25": 0.65,
+      "28": 0.8,
+      "30": 0.85,
+      "32": 0.9,
+      "35": 0.9
+    }
+  },
+  {
+    "name": "roll10_unweighted",
+    "window": 10,
+    "weight_scheme": "none",
+    "feature_count": 47,
+    "val_rmse": 16.291,
+    "val_mae": 11.6633,
+    "threshold_tradeoff_all_val_cycles": [
+      {
+        "alert_threshold": 20.0,
+        "recall": 0.8119,
+        "precision": 0.9342,
+        "f1": 0.8688,
+        "tp": 341,
+        "fn": 79,
+        "fp": 24,
+        "tn": 3626
+      },
+      {
+        "alert_threshold": 22.0,
+        "recall": 0.8738,
+        "precision": 0.9084,
+        "f1": 0.8908,
+        "tp": 367,
+        "fn": 53,
+        "fp": 37,
+        "tn": 3613
+      },
+      {
+        "alert_threshold": 25.0,
+        "recall": 0.9119,
+        "precision": 0.8418,
+        "f1": 0.8754,
+        "tp": 383,
+        "fn": 37,
+        "fp": 72,
+        "tn": 3578
+      },
+      {
+        "alert_threshold": 28.0,
+        "recall": 0.9429,
+        "precision": 0.7557,
+        "f1": 0.839,
+        "tp": 396,
+        "fn": 24,
+        "fp": 128,
+        "tn": 3522
+      },
+      {
+        "alert_threshold": 30.0,
+        "recall": 0.9667,
+        "precision": 0.716,
+        "f1": 0.8227,
+        "tp": 406,
+        "fn": 14,
+        "fp": 161,
+        "tn": 3489
+      },
+      {
+        "alert_threshold": 32.0,
+        "recall": 0.9667,
+        "precision": 0.67,
+        "f1": 0.7914,
+        "tp": 406,
+        "fn": 14,
+        "fp": 200,
+        "tn": 3450
+      },
+      {
+        "alert_threshold": 35.0,
+        "recall": 0.9762,
+        "precision": 0.6231,
+        "f1": 0.7607,
+        "tp": 410,
+        "fn": 10,
+        "fp": 248,
+        "tn": 3402
+      }
+    ],
+    "val_recall_at_exact_rul_20": {
+      "20": 0.25,
+      "22": 0.45,
+      "25": 0.55,
+      "28": 0.6,
+      "30": 0.85,
+      "32": 0.85,
+      "35": 0.85
+    }
+  },
+  {
+    "name": "roll10_step3x",
+    "window": 10,
+    "weight_scheme": "step_3x",
+    "feature_count": 47,
+    "val_rmse": 16.4232,
+    "val_mae": 11.824,
+    "threshold_tradeoff_all_val_cycles": [
+      {
+        "alert_threshold": 20.0,
+        "recall": 0.8548,
+        "precision": 0.9158,
+        "f1": 0.8842,
+        "tp": 359,
+        "fn": 61,
+        "fp": 33,
+        "tn": 3617
+      },
+      {
+        "alert_threshold": 22.0,
+        "recall": 0.8905,
+        "precision": 0.8884,
+        "f1": 0.8894,
+        "tp": 374,
+        "fn": 46,
+        "fp": 47,
+        "tn": 3603
+      },
+      {
+        "alert_threshold": 25.0,
+        "recall": 0.9405,
+        "precision": 0.8111,
+        "f1": 0.871,
+        "tp": 395,
+        "fn": 25,
+        "fp": 92,
+        "tn": 3558
+      },
+      {
+        "alert_threshold": 28.0,
+        "recall": 0.9667,
+        "precision": 0.7315,
+        "f1": 0.8328,
+        "tp": 406,
+        "fn": 14,
+        "fp": 149,
+        "tn": 3501
+      },
+      {
+        "alert_threshold": 30.0,
+        "recall": 0.9762,
+        "precision": 0.671,
+        "f1": 0.7953,
+        "tp": 410,
+        "fn": 10,
+        "fp": 201,
+        "tn": 3449
+      },
+      {
+        "alert_threshold": 32.0,
+        "recall": 0.981,
+        "precision": 0.6368,
+        "f1": 0.7723,
+        "tp": 412,
+        "fn": 8,
+        "fp": 235,
+        "tn": 3415
+      },
+      {
+        "alert_threshold": 35.0,
+        "recall": 0.9929,
+        "precision": 0.5873,
+        "f1": 0.7381,
+        "tp": 417,
+        "fn": 3,
+        "fp": 293,
+        "tn": 3357
+      }
+    ],
+    "val_recall_at_exact_rul_20": {
+      "20": 0.4,
+      "22": 0.4,
+      "25": 0.6,
+      "28": 0.85,
+      "30": 0.85,
+      "32": 0.85,
+      "35": 0.95
+    }
+  },
+  {
+    "name": "roll10_expsmooth",
+    "window": 10,
+    "weight_scheme": "exp_smooth",
+    "feature_count": 47,
+    "val_rmse": 16.463,
+    "val_mae": 11.9143,
+    "threshold_tradeoff_all_val_cycles": [
+      {
+        "alert_threshold": 20.0,
+        "recall": 0.8524,
+        "precision": 0.9227,
+        "f1": 0.8861,
+        "tp": 358,
+        "fn": 62,
+        "fp": 30,
+        "tn": 3620
+      },
+      {
+        "alert_threshold": 22.0,
+        "recall": 0.8881,
+        "precision": 0.8923,
+        "f1": 0.8902,
+        "tp": 373,
+        "fn": 47,
+        "fp": 45,
+        "tn": 3605
+      },
+      {
+        "alert_threshold": 25.0,
+        "recall": 0.9286,
+        "precision": 0.8211,
+        "f1": 0.8715,
+        "tp": 390,
+        "fn": 30,
+        "fp": 85,
+        "tn": 3565
+      },
+      {
+        "alert_threshold": 28.0,
+        "recall": 0.9643,
+        "precision": 0.735,
+        "f1": 0.8342,
+        "tp": 405,
+        "fn": 15,
+        "fp": 146,
+        "tn": 3504
+      },
+      {
+        "alert_threshold": 30.0,
+        "recall": 0.969,
+        "precision": 0.6945,
+        "f1": 0.8091,
+        "tp": 407,
+        "fn": 13,
+        "fp": 179,
+        "tn": 3471
+      },
+      {
+        "alert_threshold": 32.0,
+        "recall": 0.9762,
+        "precision": 0.6602,
+        "f1": 0.7877,
+        "tp": 410,
+        "fn": 10,
+        "fp": 211,
+        "tn": 3439
+      },
+      {
+        "alert_threshold": 35.0,
+        "recall": 0.9905,
+        "precision": 0.6055,
+        "f1": 0.7516,
+        "tp": 416,
+        "fn": 4,
+        "fp": 271,
+        "tn": 3379
+      }
+    ],
+    "val_recall_at_exact_rul_20": {
+      "20": 0.35,
+      "22": 0.4,
+      "25": 0.55,
+      "28": 0.8,
+      "30": 0.85,
+      "32": 0.85,
+      "35": 0.9
+    }
+  }
+]

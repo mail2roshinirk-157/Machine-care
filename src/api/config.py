@@ -18,7 +18,10 @@ class Settings:
     database_url: str = field(default_factory=lambda: os.getenv("DATABASE_URL", ""))
     gemini_api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY", ""))
     gemini_chat_model: str = field(
-        default_factory=lambda: os.getenv("GEMINI_CHAT_MODEL", "gemini-2.5-flash")
+        default_factory=lambda: os.getenv("GEMINI_CHAT_MODEL", "gemini-3.5-flash-lite")
+    )
+    gemini_thinking_level: str = field(
+        default_factory=lambda: os.getenv("GEMINI_THINKING_LEVEL", "MINIMAL").upper()
     )
     gemini_embed_model: str = field(
         default_factory=lambda: os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001")
@@ -26,7 +29,7 @@ class Settings:
     embedding_dim: int = field(
         default_factory=lambda: int(os.getenv("EMBEDDING_DIM", "768"))
     )
-    model_version: str = field(default_factory=lambda: os.getenv("MODEL_VERSION", "v1"))
+    model_version: str = field(default_factory=lambda: os.getenv("MODEL_VERSION", "v2"))
     model_dir: Path = field(default_factory=lambda: Path(os.getenv("MODEL_DIR", "models")))
     daily_predict_limit: int = field(
         default_factory=lambda: int(os.getenv("DAILY_PREDICT_LIMIT", "300"))

@@ -18,7 +18,8 @@ COPY src/rag ./src/rag
 COPY src/ml/__init__.py ./src/ml/__init__.py
 COPY src/ml/constants.py ./src/ml/constants.py
 COPY src/ml/explain.py ./src/ml/explain.py
-COPY models/v1 ./models/v1
+COPY src/ml/rolling.py ./src/ml/rolling.py
+COPY models/v2 ./models/v2
 
 # Run as non-root user
 RUN useradd --create-home --shell /bin/bash appuser && chown -R appuser:appuser /app

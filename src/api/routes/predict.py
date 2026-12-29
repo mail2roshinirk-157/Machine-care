@@ -27,7 +27,12 @@ def predict(payload: PredictRequest, request: Request) -> PredictResponse:
     db.consume_daily_quota("predict", settings.daily_predict_limit)
 
     feature_dict = payload.features.model_dump()
-    result = model_service.predict_one(feature_dict, top_k=5)
+    history_dicts = (
+        [h.model_dump() for h in payload.recent_history]
+        if payload.recent_history
+        else None
+    )
+    result = model_service.predict_one(feature_dict, recent_history=history_dicts, top_k=5)
     latency_ms = round((time.perf_counter() - start) * 1000.0, 2)
 
     pred_id = db.save_prediction(
@@ -51,4 +56,5 @@ def predict(payload: PredictRequest, request: Request) -> PredictResponse:
         top_contributions=[ContributionItem(**c) for c in result["top_contributions"]],
         prediction_id=pred_id,
         stored_in_db=True,
+        warning=result.get("warning"),
     )

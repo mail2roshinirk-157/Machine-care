@@ -86,4 +86,4 @@ jobs:
             --concurrency=10
             --timeout=60
             --set-secrets=API_KEY=machinecare-api-key:latest,DATABASE_URL=machinecare-database-url:latest,GEMINI_API_KEY=machinecare-gemini-api-key:latest
-            --set-env-vars=MODEL_VERSION=v1,DAILY_PREDICT_LIMIT=300,DAILY_ASK_LIMIT=50,ALLOWED_ORIGINS=${{ vars.STREAMLIT_APP_ORIGIN }}
+            --set-env-vars=MODEL_VERSION=v2,GEMINI_CHAT_MODEL=gemini-3.5-flash-lite,GEMINI_THINKING_LEVEL=MINIMAL,DAILY_PREDICT_LIMIT=300,DAILY_ASK_LIMIT=50,ALLOWED_ORIGINS=${{ vars.STREAMLIT_APP_ORIGIN }}

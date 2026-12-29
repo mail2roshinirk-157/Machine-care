@@ -139,3 +139,38 @@ def test_rag_eval_20_file_structure() -> None:
     assert cats.count("answerable") == 12
     assert cats.count("unanswerable") == 6
     assert cats.count("adversarial") == 2
+
+
+def test_gemini_client_uses_35_flash_lite_without_unsupported_params(monkeypatch) -> None:
+    from types import SimpleNamespace
+
+    from src.rag.gemini_client import GeminiClient
+
+    captured: dict = {}
+
+    class _FakeModels:
+        def generate_content(self, model, contents, config):
+            captured["model"] = model
+            captured["config"] = config
+            return SimpleNamespace(text="not found")
+
+    class _FakeSDKClient:
+        models = _FakeModels()
+
+    settings = Settings(gemini_api_key="fake-key-for-unit-test")
+    assert settings.gemini_chat_model == "gemini-3.5-flash-lite"
+
+    client = GeminiClient(settings)
+    monkeypatch.setattr(client, "_get_client", lambda: _FakeSDKClient())
+    out = client.generate_grounded_answer("Strict system prompt", "User prompt")
+
+    assert out == "not found"
+    assert captured["model"] == "gemini-3.5-flash-lite"
+    cfg = captured["config"]
+    assert cfg.system_instruction == "Strict system prompt"
+    assert cfg.temperature is None
+    assert cfg.top_p is None
+    assert cfg.top_k is None
+    assert cfg.thinking_config is not None
+    assert cfg.thinking_config.thinking_budget is None
+    assert cfg.thinking_config.thinking_level is not None
